@@ -1,0 +1,598 @@
+@import url('https://fonts.googleapis.com/css2?family=Bowlby+One&family=Offside&display=swap');
+
+/* Flip-O: Bauhaus-inspired look. Thick ink outlines, hard offset shadows,
+   primary-color blocks, and a checkerboard that echoes the flipping tiles.
+   All original class names and CSS variables are kept, so JS and other pages keep working. */
+
+:root {
+    --ink: #14131A;
+    --paper: #F5F7FF;
+    --red: #FF5A4D;
+    --yellow: #FFCF2E;
+    --blue: #9087bd;
+    --blue-dark: #706993;
+
+    /* Legacy variable names (themes override the first four) */
+    --md-sys-color-primary: #96e6b3; 
+    --md-sys-color-primary-container: 30%;
+    --md-sys-color-on-primary-container: 50%;
+
+    --md-elevation-1: 3px 3px 0 var(--ink);
+    --md-elevation-2: 5px 5px 0 var(--ink);
+    --border: 3px solid var(--ink);
+}
+
+:root.theme-ocean {
+    --md-sys-color-primary: #a1cdf1;
+    --md-sys-color-primary-container: 50%;
+    --md-sys-color-on-primary-container: radial-gradient(circle at 30% 25%, #55555E 0%, #2C2B33 50%, #14131A 100%);
+}
+
+:root.theme-forest {
+    --md-sys-color-primary: #FFD9B0;
+    --md-sys-color-primary-container: 5%;
+    --md-sys-color-on-primary-container: #5A2F08;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body, button, input, label, img, div, span, select, textarea, a {
+    cursor: url("Aero.png") 20 1, auto !important;
+}
+
+body {
+    font-family: "Offside", sans-serif;
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    background-color: var(--blue);
+    background-image:
+        conic-gradient(var(--blue-dark) 25%, transparent 0 50%, var(--blue-dark) 0 75%, transparent 0);
+    background-size: 120px 120px;
+    animation: move 18s linear infinite;
+}
+
+@keyframes move {
+    to { background-position: 120px 120px; }
+}
+
+/* ---------- Welcome splash ---------- */
+.welcome-screen {
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    z-index: 9999;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.welcome-content { object-fit: cover; }
+.welcome-content img {
+    width: 100%;
+    height: 100%;
+    max-width: 1024px;
+    align-items: center;
+}
+.welcome-screen.fade-out {
+    opacity: 0;
+    transition: opacity 0.9s ease;
+}
+
+/* ---------- Menu card ---------- */
+.menu-container {
+    width: 95vw;
+    max-width: 720px;
+    background: var(--paper);
+    border: var(--border);
+    border-radius: 28px;
+    padding: 18px 0;
+    box-shadow: 8px 8px 0 var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+    align-items: center;
+}
+
+header { width: 90%; }
+
+header h1 {
+    font-family: "Bowlby One", "Offside", sans-serif;
+    font-size: 60px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 1px;
+    color: var(--paper);
+    -webkit-text-stroke: 3px var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 4px 4px 0 var(--red), 8px 8px 0 var(--ink);
+    margin: 4px 0 18px;
+}
+
+header p {
+    display: inline-block;
+    font-size: 18px;
+    padding: 3px 14px;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    border-radius: 100px;
+}
+
+/* Star counter */
+.stars {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--ink);
+    font-size: 34px;
+    padding: 2px 22px;
+    background: #FFD9B0;
+    border: var(--border);
+    border-radius: 18px;
+    box-shadow: var(--md-elevation-1);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: var(--border);
+    border-radius: 16px;
+    font-family: 'Offside', sans-serif;
+    font-size: 20px;
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms;
+}
+
+.btn:focus-visible,
+.level-btn:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.btn-primary {
+    background: var(--yellow);
+    color: var(--ink);
+    padding: 8px 20px;
+    box-shadow: var(--md-elevation-1);
+}
+.btn-primary:hover { background: #FFDB5C; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.btn-primary:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+
+/* ---------- Level grid ---------- */
+.level-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.level-section h2 {
+    font-size: 22px;
+    font-weight: 400;
+    text-align: center;
+}
+
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.btn-level {
+    background: var(--red);
+    color: var(--ink);
+    aspect-ratio: 1 / 1;
+    width: 84px;
+    border-radius: 18px;
+    font-size: 24px;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: var(--md-elevation-1);
+}
+.btn-level:nth-child(3n+2) { background: var(--yellow); }
+.btn-level:nth-child(3n)   { background: #a1cdf1; }
+.btn-level span { font-size: 15px; letter-spacing: 1px; }
+
+.btn-level:hover { transform: translate(-2px, -2px) rotate(-2deg); box-shadow: var(--md-elevation-2); }
+.btn-level:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+
+.btn-level.locked {
+    background: repeating-linear-gradient(45deg, #D9DBE8 0 7px, #C6C9DB 7px 14px);
+    opacity: 1;
+    cursor: not-allowed;
+    box-shadow: none;
+    border-style: dashed;
+}
+.btn-level.locked:hover { transform: none; }
+
+/* ---------- Secondary actions ---------- */
+.secondary-actions {
+    display: flex;
+    justify-content: space-around;
+    padding: 16px 12px;
+    border-top: 3px dashed var(--ink);
+    border-bottom: 3px dashed var(--ink);
+    gap: 10px;
+    width: 55%;
+}
+
+.btn-icon {
+    background: #96e6b3;
+    border-radius: 14px;
+    font-size: 17px;
+    padding: 8px 16px;
+    box-shadow: var(--md-elevation-1);
+}
+.btn-icon:hover { background: var(--yellow); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.btn-icon:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+
+.menu-container > p { font-size: 15px; }
+
+/* ---------- Game screen ---------- */
+.game {
+    width: 95vw;
+    max-width: 420px;
+    text-align: center;
+    position: relative;
+}
+
+h1 {
+    margin: 0 0 20px;
+    font-size: 28px;
+    color: var(--ink);
+}
+
+.grid {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 1 / 1;
+    border: var(--border);
+    box-shadow: 7px 8px 0 var(--ink);
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    padding: 5px;
+    gap: 5px;
+    background: var(--md-sys-color-primary);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    border-radius: 20px;
+}
+
+.tile {
+    width: 100%;
+    height: 100%;
+    perspective: 600px;
+}
+
+.tile-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 250ms cubic-bezier(.3, 1.4, .5, 1);
+    transform-style: preserve-3d;
+}
+
+.tile.flipped .tile-inner { transform: rotateY(180deg); }
+
+.tile-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+}
+
+/* White face */
+.tile-front {
+    background: #fff;
+    
+    border-radius: 12px;
+    box-shadow: inset -3px -3px 0 #DCDFF0;
+}
+
+/* Black face (pre-rotated so it faces away) */
+.tile-back {
+    background: var(--ink);
+    transform: rotateY(180deg);
+    
+    border-radius: 12px;
+    box-shadow: inset 3px 3px 0 #3A3947;
+}
+
+/* Free outer ring: faint dotted guides */
+.tile.outer { background: transparent; }
+.tile.outer .tile-face {
+    background: transparent;
+    border-radius: 50%;
+    border: 2px dotted #9A9DB8;
+    box-shadow: none;
+}
+
+/* Path trace on the ring */
+.tile.path-trace .tile-inner {
+    background: var(--red);
+    
+    border-radius: 50%;
+    transform: scale(0.45);
+    transition: transform 100ms ease, background-color 100ms ease;
+}
+
+/* Tiles flipped during the current swipe */
+.tile.highlight .tile-face {
+    border: 3px solid var(--yellow);
+    
+}
+
+@keyframes clearTile {
+    0%   { transform: scale(1); opacity: 1; }
+    50%  { transform: scale(0.7); opacity: 0.5; }
+    100% { transform: scale(0); opacity: 0; }
+}
+
+#status {
+    font-size: 13px;
+    color: var(--ink);
+    min-height: 20px;
+}
+
+/* ---------- Win / fail overlay ---------- */
+.modal {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(245, 247, 255, 0.9);
+    border-radius: 22px;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    z-index: 10;
+    padding: 33% 1px;
+}
+.modal.active {
+    display: flex;
+    animation: pop 220ms cubic-bezier(.3, 1.5, .5, 1);
+}
+@keyframes pop {
+    from { transform: scale(0.85); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+#modal-text {
+    font-family: "Bowlby One", "Offside", sans-serif;
+    font-weight: 400;
+    font-size: 40px;
+    margin: 0;
+    -webkit-text-stroke: 3px var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 4px 4px 0 var(--ink);
+}
+
+#modal-stats {
+    font-size: 22px;
+    padding: 2px 16px;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    border-radius: 100px;
+}
+
+.btn-back {
+    background: var(--yellow);
+    color: var(--ink);
+    border: var(--border);
+    border-radius: 12px;
+    box-shadow: 3px 3px 0 var(--ink);
+    width: 60px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+/* ---------- Level selector tabs (game screen) ---------- */
+.level-selector {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 8px 4px;
+    margin-bottom: 10px;
+}
+
+.level-btn {
+    width: 46px;
+    height: 38px;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    font-family: "Offside", sans-serif;
+    background: var(--md-sys-color-primary);
+    color: var(--ink);
+    font-size: 16px;
+    cursor: pointer;
+    position: relative;
+    flex: 0 0 auto;
+    box-shadow: 2px 2px 0 var(--ink);
+}
+
+.level-btn.active {
+    background: var(--red);
+    color: var(--ink);
+    transform: translateY(-2px);
+    box-shadow: 3px 4px 0 var(--ink);
+    z-index: 2;
+}
+
+.level-btn.completed::after {
+    content: '★';
+    position: absolute;
+    top: -9px;
+    right: -7px;
+    background: var(--yellow);
+    color: var(--ink);
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    line-height: 17px;
+    text-align: center;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    z-index: 3;
+}
+
+/* ---------- Blocked ring tiles ---------- */
+.tile.blocked {
+    position: relative;
+    cursor: not-allowed;
+}
+.tile.blocked::before,
+.tile.blocked::after {
+    content: '';
+    position: absolute;
+    top: 18%;
+    left: 43%;
+    width: 14%;
+    height: 64%;
+    background: var(--red);
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+    z-index: 5;
+}
+.tile.blocked::before { transform: rotate(45deg); }
+.tile.blocked::after  { transform: rotate(-45deg); }
+
+/* ---------- Settings & tutorial ---------- */
+.settings-card {
+    background: var(--paper);
+    border: var(--border);
+    padding: 24px 20px;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 85vw;
+    max-width: 360px;
+    box-shadow: 8px 8px 0 var(--ink);
+}
+
+.settings-card h2 {
+    font-family: "Bowlby One", "Offside", sans-serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 1px;
+    color: var(--paper);
+    -webkit-text-stroke: 3px var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 4px 4px 0 var(--red), 8px 8px 0 var(--ink);
+}
+
+.theme-options {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.theme-btn {
+    padding: 14px 20px;
+    font-size: 17px;
+    box-shadow: var(--md-elevation-1);
+    color:  var(--ink);
+    
+}
+.theme-btn:hover { transform: translate(-1px, -1px) rotate(-2deg); }
+
+.tutorial-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+    background: rgba(20, 19, 26, 0.7);
+    animation: tutorial-fade 160ms ease-out;
+}
+.tutorial-modal[hidden] { display: none; }
+
+.tutorial-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin: auto;
+}
+
+/* The image is 3:5; width is capped so image plus button always fit on screen */
+.tutorial-img {
+    display: block;
+    width: min(92vw, 400px, calc((100vh - 110px) * 0.6));
+    height: auto;
+    border: var(--border);
+    border-radius: 26px;
+    box-shadow: 8px 8px 0 var(--ink);
+}
+
+.tutorial-close { width: auto; min-width: 150px; }
+
+#imageContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    border: 2px solid var(--ink);
+     box-shadow: 5px 5px 0 var(--ink);
+}
+
+@keyframes tutorial-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body { animation: none; }
+    .tutorial-modal, .modal.active { animation: none; }
+    .tile-inner, .btn { transition: none; }
+}
+
+/* ---------- Scrollbars ---------- */
+*::-webkit-scrollbar { width: 12px; height: 12px; }
+*::-webkit-scrollbar-track {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+}
+*::-webkit-scrollbar-thumb {
+    background: var(--red);
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    min-width: 40px;
+    min-height: 40px;
+}
+*::-webkit-scrollbar-thumb:hover { background: var(--yellow); }
+*::-webkit-scrollbar-corner { background: var(--paper); }
+
+@supports not selector(::-webkit-scrollbar) {
+    * {
+        scrollbar-width: auto;
+        scrollbar-color: var(--red) var(--paper);
+    }
+}

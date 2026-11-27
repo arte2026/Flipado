@@ -14,8 +14,8 @@
 
     var CSS = '' +
         '.column-lights{display:grid;padding:6px 3px;gap:4px;margin:8px auto 0;align-items:start;' +
-            'background:var(--md-sys-color-primary-container);border-radius:14px;' +
-            'box-shadow: 0 2px 3px rgba(0,0,0,.14);touch-action:none;user-select:none;-webkit-user-select:none}' +
+             
+        'touch-action:none;user-select:none;-webkit-user-select:none}' +
         '.col-light{justify-self:center;display:flex;flex-direction:column;gap:5px;padding:6px 5px;' +
             'background:linear-gradient(180deg,#3a3a3f,#1f1f23);border-radius:11px;' +
             'box-shadow:inset 0 1px 1px rgba(255,255,255,.18),0 3px 0 #0d0d0f,0 6px 8px rgba(0,0,0,.28)}' +

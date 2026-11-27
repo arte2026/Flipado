@@ -1,0 +1,100 @@
+/* Flip-O "chip" look, matched to the Bauhaus style: ink outline, hard "thickness"
+   shadow, and a glossy highlight. Load AFTER style.css.
+   Only the playable tiles are styled; the dotted outer ring is untouched.
+   To switch the effect off, remove the <link> to this file. */
+
+:root {
+    --chip-radius: 10%;          /* 50% = round discs, 12% = square-ish chips */
+    --chip-thickness: 4px;       /* how "tall" the chip edge looks */
+    --chip-flip-time: 600ms;
+}
+
+/* Springy flip with a little overshoot */
+.tile:not(.outer) .tile-inner {
+    transition: transform var(--chip-flip-time) cubic-bezier(0.34, 1.45, 0.5, 1);
+}
+
+.tile:not(.outer) .tile-face {
+    border-radius: var(--md-sys-color-primary-container);
+    overflow: visible;
+}
+
+/* White chip */
+.tile:not(.outer) .tile-front {
+    background: radial-gradient(circle at 30% 25%, #fff 0%, #F1F3FC 50%, #D6DAEE 100%);
+    box-shadow: 1px 3px 3px dimgray
+}
+
+/* Black chip */
+.tile:not(.outer) .tile-back {
+    background: radial-gradient(circle at 30% 25%, #55555E 0%, #2C2B33 50%, #14131A 100%);
+    box-shadow: 1px 3px 3px dimgray
+}
+
+/* Moulded ring in the middle */
+.tile:not(.outer) .tile-face::before {
+    content: '';
+    position: absolute;
+    inset: 17%;
+    border-radius: var(--md-sys-color-primary-container);
+    pointer-events: none;
+}
+.tile:not(.outer) .tile-front::before { box-shadow: inset 0 1px 2px rgba(20, 19, 26, 0.25), 0 1px 0 #fff; }
+.tile:not(.outer) .tile-back::before  { box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.14); }
+
+/* Glossy highlight */
+.tile:not(.outer) .tile-face::after {
+    content: '';
+    position: absolute;
+    top: 7%; right: 14%; bottom: 55%; left: 14%;
+    border-radius: 50% / 70%;
+    pointer-events: none;
+}
+.tile:not(.outer) .tile-front::after { background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0)); }
+.tile:not(.outer) .tile-back::after  { background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0)); }
+
+/* Tiles touched in the current stroke: yellow rim (higher specificity so it wins over the chip border) */
+.tile.highlight:not(.outer) .tile-face {
+    border-color: var(--yellow);
+    
+}
+
+/* Lift when a chip is flipped (needs the "pop" class from game2.js, see notes) */
+.tile.pop {
+    position: relative;
+    z-index: 2;
+    animation: chipPop 320ms ease-out;
+}
+@keyframes chipPop {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.14) translateY(-3px); }
+    100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tile:not(.outer) .tile-inner { transition-duration: 1ms; }
+    .tile.pop { animation: none; }
+}
+
+#splashModal {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #fef7ff;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    cursor: pointer;
+    text-align: center;
+}
+
+#splashImage {
+   width: 100%;
+  
+  align-items: center;
+}
+#splashModal.fade-out {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
