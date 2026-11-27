@@ -115,7 +115,7 @@ header h1 {
     -webkit-text-stroke: 3px var(--ink);
     paint-order: stroke fill;
     text-shadow: 4px 4px 0 var(--red), 8px 8px 0 var(--ink);
-    margin: 4px 0 18px;
+    margin: 10px 0 30px;
 }
 
 header p {
@@ -139,6 +139,7 @@ header p {
     border: var(--border);
     border-radius: 18px;
     box-shadow: var(--md-elevation-1);
+    margin: 10px;
 }
 
 /* ---------- Buttons ---------- */
@@ -187,7 +188,7 @@ header p {
 .level-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
+    gap: 20px;
 }
 
 .btn-level {
@@ -226,6 +227,7 @@ header p {
     border-bottom: 3px dashed var(--ink);
     gap: 10px;
     width: 55%;
+    margin: 15px;
 }
 
 .btn-icon {
@@ -243,7 +245,7 @@ header p {
 /* ---------- Game screen ---------- */
 .game {
     width: 95vw;
-    max-width: 420px;
+    max-width: 480px;
     text-align: center;
     position: relative;
 }
@@ -256,7 +258,7 @@ h1 {
 
 .grid {
     width: 100%;
-    max-width: 420px;
+    max-width: 480px;
     aspect-ratio: 1 / 1;
     border: var(--border);
     box-shadow: 7px 8px 0 var(--ink);
