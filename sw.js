@@ -1,6 +1,6 @@
 // Flip-O service worker: makes the game work offline once installed.
 // Bump CACHE_VERSION every time you change any game file.
-const CACHE_VERSION = 'flipo-v1';
+const CACHE_VERSION = 'flipo-v2';
 
 const APP_SHELL = [
   './',
@@ -8,18 +8,29 @@ const APP_SHELL = [
   'puzzle1-1.html',
   'puzzle1-2.html',
   'puzzle1-3.html',
+  'puzzle2-1.html',
+  'puzzle2-2.html',
+  'puzzle3-1.html',
+  'puzzle3-2.html',
+  'puzzle4-1.html',
   'style.css',
   'desktop.css',
   'script.js',
   'progress.js',
+  'xbox-achievements.js',
   'game2.js',
-  'splash.jpg',
+  'game_shapes.js',
+  'game_shapes2.js',
+  'game_mixed.js',
+  'splash.png',
   'favicon.ico',
   'manifest.webmanifest',
   'icon-192.png',
   'icon.png',
   'bong.ogg',
-  'win.wav'
+  'win.wav',
+  'shapes.css',
+  'Aero.png',
 ];
 
 self.addEventListener('install', (event) => {
