@@ -98,6 +98,9 @@
             <button id="settings-btn" class="btn btn-icon" data-i18n="settings">
                 Settings
             </button>
+            <button id="loginBtn">
+    Iniciar sesión con Microsoft
+</button>
         </div>
         <p>💻 v. 2.0 | Guillermo R Monroy 2026 </p>
     </div>
@@ -245,6 +248,62 @@
 <script>
 function changeImage(imageFile) {
     document.getElementById("mainImage").src = imageFile;
+}
+</script>
+<script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js"></script>
+
+<script>
+const msalConfig = {
+    auth: {
+        clientId: "bfdb6a61-8a48-4031-bf2b-60d7f36241b1",
+        authority: "https://login.microsoftonline.com/consumers",
+        redirectUri: "https://arte2026.github.io/Flipado/index.html"
+    }
+};
+
+const msalInstance = new msal.PublicClientApplication(msalConfig);
+
+msalInstance.handleRedirectPromise()
+.then(response => {
+
+    if (response && response.account) {
+
+        localStorage.setItem(
+            "msUser",
+            JSON.stringify(response.account)
+        );
+
+        mostrarUsuario(response.account);
+    }
+    else {
+        const cuentas = msalInstance.getAllAccounts();
+
+        if (cuentas.length > 0) {
+            mostrarUsuario(cuentas[0]);
+        }
+    }
+});
+
+document.getElementById('loginBtn')
+.addEventListener('click', async () => {
+
+    await msalInstance.loginRedirect({
+        scopes: ["openid", "profile"]
+    });
+
+});
+
+function mostrarUsuario(account) {
+
+    console.log("Usuario:", account.name);
+
+    document.getElementById("loginBtn").textContent =
+        account.name;
+
+    localStorage.setItem(
+        "playerName",
+        account.name
+    );
 }
 </script>
 <script src="progress.js" type="text/javascript"></script>
