@@ -338,6 +338,24 @@ h1 {
     
 }
 
+/* Feature 1: auto-flipping tiles = red border */
+.tile.auto-flip .tile-face { border: 4px solid #E53935; }
+
+/* Feature 2: flip-but-keep-color tiles = green border */
+.tile.keep-color .tile-face { border: 4px solid #2E9E4F; }
+
+/* Keep the yellow "touched" marker visible on special tiles */
+.tile.highlight.auto-flip .tile-face,
+.tile.highlight.keep-color .tile-face { box-shadow: 0 0 0 3px var(--yellow); }
+
+/* Fake flip for keep-color tiles (squash and expand) */
+.tile.spin { animation: keepSpin 300ms ease; }
+@keyframes keepSpin {
+    0%   { transform: scaleX(1); }
+    50%  { transform: scaleX(0); }
+    100% { transform: scaleX(1); }
+}
+
 @keyframes clearTile {
     0%   { transform: scale(1); opacity: 1; }
     50%  { transform: scale(0.7); opacity: 0.5; }
@@ -361,7 +379,7 @@ h1 {
     justify-content: space-evenly;
     align-items: center;
     z-index: 10;
-    padding: 33% 1px;
+    padding: 20% 10px;
 }
 .modal.active {
     display: flex;
@@ -543,17 +561,17 @@ h1 {
     margin: auto;
 }
 
-/* The image is 3:5; width is capped so image plus button always fit on screen */
 .tutorial-img {
     display: block;
-    width: min(92vw, 400px, calc((100vh - 110px) * 0.6));
+    width: min(94vw, 560px);
     height: auto;
     border: var(--border);
     border-radius: 26px;
     box-shadow: 8px 8px 0 var(--ink);
 }
 
-.tutorial-close { width: auto; min-width: 150px; }
+/* The tutorial is taller than most screens: it scrolls, and OK stays reachable */
+#tutorial-close { position: sticky; bottom: 8px; }
 
 #imageContainer {
     display: flex;

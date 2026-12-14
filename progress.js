@@ -258,7 +258,7 @@ const Feedback = (function () {
     //   copies  how many can play at once (a fast swipe flips several tiles within one sound's length)
     const SOUND_FILES = {
         flip:   { src: 'bong.ogg',   volume: 0.6, copies: 4 },
-        solved: { src: 'win.wav', volume: 1.0, copies: 1 }
+        solved: { src: 'victory.mp3', volume: 1.0, copies: 1 }
     };
 
     const filePools = {};

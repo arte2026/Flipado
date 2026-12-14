@@ -81,6 +81,8 @@ color3: "#3 Marrón",
 android: "*Flip-O también está disponible para dispositivos Android en Google Play Store.",
 close: "Cerrar",
 puzzle: "Selecciona un acertijo para jugar",
+puzzle1:"Flip-O Nivel 1",
+puzzle2:"Flip-O Nivel 2",
 victory: "Reintentar",
 tuto2: "Cómo jugar",
 tuto3: "Traza un camino",
@@ -109,7 +111,14 @@ mixed: "Paso 1: Haz que todas las columnas tengan la misma forma<br>Paso 2: Haz 
  fail3: "Intentalo de nuevo",
  paso1: "✔ Paso 1",
  paso2: "Continua con Paso 2",
-  },
+ login: "Iniciar sesión con Microsoft",
+ tuto18: "Casillas rojas, auto cambian",
+ tuto19: "Estas casillas cambian cada segundo",
+ tuto20: "Debes tocarlas en el color deseado",
+ tuto21:"Casillas Verdes: no cambian",
+ tuto22:"Estas casillas no cambian",
+  tuto23:"de color al tocarlas",
+   },
 
   en: {
     title: "Spatial Reasoning Puzzles",
@@ -122,6 +131,8 @@ mixed: "Paso 1: Haz que todas las columnas tengan la misma forma<br>Paso 2: Haz 
     android: "*Flip-O is also available for Android devices in the Google Play Store.",
       close: "Close",
       puzzle: "Select a Puzzle to Play",
+      puzzle1:"Flip-O Level 1",
+puzzle2:"Flip-O Level 2",
       victory: "Retry",
     tuto2: "How to Play",
 tuto3: "Swipe a path",
@@ -150,6 +161,13 @@ moves: "Total moves",
     fail3: "Try Again",
     paso1: "✔ Step 1",
  paso2: "Continue with Step 2",
+ login: "Sign in with Microsoft",
+ tuto18: "Red Tiles: auto flip",
+ tuto19: "These tiles change every second",
+ tuto20: "Tap them in the desired color",
+ tuto21:"Green tiles: keep color",
+ tuto22:"These tiles dont change",
+  tuto23:"their color when tapped",
   }
 };
 
@@ -204,3 +222,5 @@ initLanguage();
  if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
   }
+
+  
