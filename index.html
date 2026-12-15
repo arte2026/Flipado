@@ -308,15 +308,23 @@ async function initializeAuth() {
 
         await msalInstance.initialize();
 
-        const accounts = msalInstance.getAllAccounts();
+        const accounts =
+    msalInstance.getAllAccounts();
 
-        if (accounts.length > 0) {
-            userLoggedIn(accounts[0]);
-        }
+if (accounts.length > 0) {
+
+    msalInstance.setActiveAccount(
+        accounts[0]
+    );
+
+    document.getElementById("loginBtn")
+        .textContent =
+        "👤 " + accounts[0].name;
+}
 
     } catch (err) {
 
-        console.error("MSAL initialization error:", err);
+        console.error("Auth initialization error:", err);
 
     }
 }
@@ -336,22 +344,45 @@ async function signInMicrosoft() {
 
     try {
 
-        const response = await msalInstance.loginPopup({
-            scopes: ["openid", "profile"]
-        });
+        const loginResponse =
+            await msalInstance.loginPopup({
+                scopes: ["openid", "profile"]
+            });
 
-        if (response && response.account) {
+        msalInstance.setActiveAccount(
+            loginResponse.account
+        );
 
-            userLoggedIn(response.account);
+        const account =
+            msalInstance.getActiveAccount();
+
+        if (account) {
+
+            document.getElementById("loginBtn")
+                .textContent =
+                "👤 " + account.name;
+
+            localStorage.setItem(
+                "playerName",
+                account.name
+            );
+
+            console.log(
+                "Signed in:",
+                account
+            );
 
         }
 
-    } catch (err) {
+    }
+    catch(err) {
 
-        console.error("Login error:", err);
+        console.error(err);
 
     }
+
 }
+
 
 async function signOutMicrosoft() {
 
